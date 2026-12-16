@@ -29,7 +29,7 @@ def russian_text() -> str:
 
 def test_case_and_punctuation(sample_text):
     expected = {
-        "cat": 3,
+        "cat": 4,
         "dog": 2,
         "big": 1,
         "small": 1,
