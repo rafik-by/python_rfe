@@ -11,7 +11,7 @@ def group_by_length(words: list[str]) -> dict[int, list[str]]:
     return grouped
 
 
-# --- Тесты (pytest) ---
+
 
 
 def test_different_lengths():

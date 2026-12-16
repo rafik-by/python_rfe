@@ -15,9 +15,6 @@ def is_strong_password(password: str) -> bool:
     return all([has_upper, has_lower, has_digit, has_special])
 
 
-# --- Тесты (pytest) ---
-
-
 def test_valid_password():
     assert is_strong_password("StrongP@ss1") is True
     assert is_strong_password("Abcdef1!") is True

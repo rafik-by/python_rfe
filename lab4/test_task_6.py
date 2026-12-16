@@ -29,13 +29,10 @@ class TestCompressString(unittest.TestCase):
         self.assertEqual(compress_string("zzzzzz"), "z6")
 
     def test_no_repeats(self):
-        # "abcdef" -> "a1b1c1d1e1f1" (длиннее исходной, возвращается оригинал)
         self.assertEqual(compress_string("abcdef"), "abcdef")
-        # "aabb" -> "a2b2" (длина равна исходной, возвращается оригинал)
         self.assertEqual(compress_string("aabb"), "aabb")
 
     def test_single_character(self):
-        # "a" -> "a1" (длиннее исходной, возвращается "a")
         self.assertEqual(compress_string("a"), "a")
 
     def test_empty_string(self):

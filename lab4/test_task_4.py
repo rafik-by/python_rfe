@@ -7,7 +7,7 @@ def is_pangram(text: str) -> bool:
     return alphabet.issubset(letters_in_text)
 
 
-# --- Тесты (pytest) ---
+
 
 
 @pytest.mark.parametrize(

@@ -14,9 +14,6 @@ def word_frequency(text: str) -> dict[str, int]:
     return counts
 
 
-# --- Тесты с фикстурами (pytest) ---
-
-
 @pytest.fixture
 def sample_text() -> str:
     return "Cat, dog, cat! Big CAT? Small dog... And a cat."

@@ -11,9 +11,6 @@ def flatten_list(nested: list) -> list:
     return result
 
 
-# --- Тесты (pytest) ---
-
-
 def test_flat_list():
     assert flatten_list([1, 2, 3, 4]) == [1, 2, 3, 4]
 

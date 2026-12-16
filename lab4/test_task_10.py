@@ -7,7 +7,6 @@ def divide_elements(numbers: list[float], divisor: float) -> list[float]:
     return [num / divisor for num in numbers]
 
 
-# --- Тесты (pytest) ---
 
 
 def test_positive_numbers():
