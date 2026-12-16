@@ -7,6 +7,10 @@ from abc import ABC
 from abc import abstractmethod
 
 
+class NotInValue(Exception):
+    errno: int
+    pass
+
 class smart_house(ABC):
     def __init__(self, name: str):
         self.name: str = name
@@ -24,6 +28,8 @@ class smart_house(ABC):
         elif k == "off":
             self.__status = False
             print("Устройство выключено")
+        else:
+            raise NotInValue(f'Введенное значение {k} не соответсвует условию ввода')
 
     def get_status(self):
         return self.__status
@@ -47,8 +53,14 @@ class light(smart_house):
         self.brightness: int = brightness
 
     def set_spec_status(self):
-        self.brightness = int(input("Введите степень яркости от 0 до 5: "))
+        try:
+            res = int(input("Введите степень яркости от 0 до 5: ")) 
         
+        except NotInValue:
+
+            raise NotInValue(f"Введеное значение {res} неправильное")
+        
+        self.brightness = res
 
     def get_special_atribute(self):
         return self.brightness
@@ -63,7 +75,11 @@ class shtory(smart_house):
         self.open = open
 
     def set_spec_status(self):
-            self.open =  True if int(input("Введите открыты ли шторы 0 - закрыты 1 - открыты: ")) == 1 else False
+            res = True if int(input("Введите открыты ли шторы 0 - закрыты 1 - открыты: ")) == 1 else False
+            if not isinstance(res, bool):
+                raise NotInValue(f"введенное значение {res} не соотве")
+            else:
+                self.open = res 
 
     def get_special_atribute(self):
         return self.open
@@ -79,13 +95,18 @@ class control:
         self.list_atribute: list = []
 
     def add_atribute(self):
-        match (int(input("выберите атрибут 1-светильник 2-шторы: "))):
-            case 1:  # светильник
-                self.list_atribute.append(light(input("Введите имя устройства: "),int(input("Введите степень яркости от 0 до 5: "))))
-                print("Светильник по умолчанию выключен!")
-            case 2:  # шторы
-                self.list_atribute.append(shtory(input("Введите имя устройства: "), True if int(input("Введите открыты ли шторы 0 - закрыты 1 - открыты: "))== 1 else False ))
-                print("Шторы по умолчанию закрыты!")
+        key = int(input("выберите атрибут 1-светильник 2-шторы: "))
+        if key == 1 or key == 2:
+            match (key):
+                case 1:  # светильник
+                    self.list_atribute.append(light(input("Введите имя устройства: "),int(input("Введите степень яркости от 0 до 5: "))))
+                    print("Светильник по умолчанию выключен!")
+                case 2:  # шторы
+                    self.list_atribute.append(shtory(input("Введите имя устройства: "), True if int(input("Введите открыты ли шторы 0 - закрыты 1 - открыты: "))== 1 else False ))
+                    print("Шторы по умолчанию закрыты!")
+        else:
+            raise NotInValue("Введено не то значение!")
+        
 
 
 kalina = control()
@@ -121,8 +142,9 @@ while True:
             kalina.list_atribute[int(input("Выберите по порядковому номеру устройство: "))].set_spec_status()
             
         case 4:
+            k = 0
             for object in kalina.list_atribute:
-                print(k, end=". ")
+                print(k+1, end=". ")
                 object.printing()
                 k += 1
         case 0:
